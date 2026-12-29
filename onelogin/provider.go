@@ -9,7 +9,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 )
 
-// Provider creates a new provider with all the neccessary configurations.
+// Provider creates a new provider with all the necessary configurations.
 // It returns a pointer to the created provider.
 func Provider() *schema.Provider {
 	return &schema.Provider{

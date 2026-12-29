@@ -27,7 +27,7 @@ func SmartHooks() *schema.Resource {
 }
 
 // smartHookCreate takes a pointer to the ResourceData Struct and a HTTP client and
-// makes the POST request to OneLogin to create an samlApp with its sub-resources
+// makes the POST request to OneLogin to create a smartHook with its sub-resources
 func smartHookCreate(d *schema.ResourceData, m interface{}) error {
 	smarthook := smarthooksschema.Inflate(map[string]interface{}{
 		"type":            d.Get("type"),
@@ -57,7 +57,7 @@ func smartHookCreate(d *schema.ResourceData, m interface{}) error {
 }
 
 // SmartHookRead takes a pointer to the ResourceData Struct and a HTTP client and
-// makes the GET request to OneLogin to read an samlApp with its sub-resources
+// makes the GET request to OneLogin to read a smartHook with its sub-resources
 func smartHookRead(d *schema.ResourceData, m interface{}) error {
 	client := m.(*client.APIClient)
 	smarthook, err := client.Services.SmartHooksV1.GetOne(d.Id())
@@ -91,7 +91,7 @@ func smartHookRead(d *schema.ResourceData, m interface{}) error {
 }
 
 // SmartHookUpdate takes a pointer to the ResourceData Struct and a HTTP client and
-// makes the PUT request to OneLogin to update an samlApp and its sub-resources
+// makes the PUT request to OneLogin to update a smartHook and its sub-resources
 func smartHookUpdate(d *schema.ResourceData, m interface{}) error {
 	smartHook := smarthooksschema.Inflate(map[string]interface{}{
 		"id":              d.Id(),
@@ -126,7 +126,7 @@ func smartHookUpdate(d *schema.ResourceData, m interface{}) error {
 }
 
 // smartHookDelete takes a pointer to the ResourceData Struct and a HTTP client and
-// makes the DELETE request to OneLogin to delete a smart hooks
+// makes the DELETE request to OneLogin to delete a smartHook
 func smartHookDelete(d *schema.ResourceData, m interface{}) error {
 	client := m.(*client.APIClient)
 

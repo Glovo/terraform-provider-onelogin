@@ -107,7 +107,7 @@ func privilegeDelete(d *schema.ResourceData, m interface{}) error {
 
 	err := client.Services.PrivilegesV1.Destroy(d.Id())
 	if err != nil {
-		log.Printf("[ERROR] There was a problem creating the privilege!")
+		log.Printf("[ERROR] There was a problem deleting the privilege!")
 		log.Println(err)
 	} else {
 		log.Printf("[DELETED] Deleted privilege with %s", d.Id())

@@ -28,7 +28,7 @@ func UserMappings() *schema.Resource {
 }
 
 // userMappingCreate takes a pointer to the ResourceData Struct and a HTTP client and
-// makes the POST request to OneLogin to create an samlApp with its sub-resources
+// makes the POST request to OneLogin to create a user mapping with its sub-resources
 func userMappingCreate(d *schema.ResourceData, m interface{}) error {
 	mappings := usermappingschema.Inflate(map[string]interface{}{
 		"name":       d.Get("name"),
@@ -51,7 +51,7 @@ func userMappingCreate(d *schema.ResourceData, m interface{}) error {
 }
 
 // UserMappingRead takes a pointer to the ResourceData Struct and a HTTP client and
-// makes the GET request to OneLogin to read an samlApp with its sub-resources
+// makes the GET request to OneLogin to read a user mapping with its sub-resources
 func userMappingRead(d *schema.ResourceData, m interface{}) error {
 	client := m.(*client.APIClient)
 	umid, _ := strconv.Atoi(d.Id())
@@ -65,7 +65,7 @@ func userMappingRead(d *schema.ResourceData, m interface{}) error {
 		d.SetId("")
 		return nil
 	}
-	log.Printf("[READ] Reading app with %d", *(mapping.ID))
+	log.Printf("[READ] Reading user mapping with %d", *(mapping.ID))
 
 	d.Set("name", mapping.Name)
 	d.Set("match", mapping.Match)
@@ -78,7 +78,7 @@ func userMappingRead(d *schema.ResourceData, m interface{}) error {
 }
 
 // UserMappingUpdate takes a pointer to the ResourceData Struct and a HTTP client and
-// makes the PUT request to OneLogin to update an samlApp and its sub-resources
+// makes the PUT request to OneLogin to update a user mapping and its sub-resources
 func userMappingUpdate(d *schema.ResourceData, m interface{}) error {
 	userMapping := usermappingschema.Inflate(map[string]interface{}{
 		"id":         d.Id(),

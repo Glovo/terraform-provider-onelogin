@@ -125,7 +125,7 @@ func Inflate(s map[string]interface{}) apps.AppParameters {
 	return out
 }
 
-// Flatten takes a map of AppParamters instances and returns an array of maps
+// Flatten takes a map of AppParameters instances and returns an array of maps
 func Flatten(params map[string]apps.AppParameters) []map[string]interface{} {
 	out := make([]map[string]interface{}, 0)
 	for k, v := range params {

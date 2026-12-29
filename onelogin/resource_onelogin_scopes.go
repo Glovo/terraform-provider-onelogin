@@ -106,7 +106,7 @@ func scopesRead(ctx context.Context, d *schema.ResourceData, m interface{}) diag
 		d.SetId("")
 		return nil
 	}
-	tflog.Info(ctx, "[READ] Reading AuthServer with %d", *(scope.ID))
+	tflog.Info(ctx, "[READ] Reading Scope with %d", *(scope.ID))
 
 	d.Set("value", scope.Value)
 	d.Set("description", scope.Description)
@@ -126,10 +126,10 @@ func scopesDelete(ctx context.Context, d *schema.ResourceData, m interface{}) di
 
 	err := client.Services.ScopesV2.Destroy(int32(authServerID), int32(uid))
 	if err != nil {
-		tflog.Error(ctx, "[ERROR] There was a problem deleting the AuthServer! %v", err)
+		tflog.Error(ctx, "[ERROR] There was a problem deleting the Scope! %v", err)
 		return diag.FromErr(err)
 	} else {
-		tflog.Info(ctx, "[DELETED] Deleted AuthServer with %d", uid)
+		tflog.Info(ctx, "[DELETED] Deleted Scope with %d", uid)
 		d.SetId("")
 	}
 

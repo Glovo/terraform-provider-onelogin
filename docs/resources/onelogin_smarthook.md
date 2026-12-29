@@ -61,16 +61,16 @@ The following arguments are supported:
 
 * `status` - (Computed) The smarthook's status.
 
-* `packages` - (Required) A list of public npm packages than will be installed as part of the function build process. These packages names must be on our allowlist. See Node Modules section of this doc. Packages can be any version and support the semantic versioning syntax used by NPM.
+* `packages` - (Required) A list of public npm packages that will be installed as part of the function build process. These package names must be on our allowlist. See Node Modules section of this doc. Packages can be any version and support the semantic versioning syntax used by NPM.
 
 * `function` - (Required) A base64 encoded blob, or Heredoc string containing the javascript function code.
 
 * `disabled` - (Required) Indicates if function is available for execution or not. Default true
 
 * `options` - (Required if type = pre-authentication) A list of options for the hook
-  * `risk_enabled` - (Required) When true a risk score and risk reasons will be passed in the context. Only applies authentication time hooks. E.g. pre-authentication, user-migration. Default false
+  * `risk_enabled` - (Required) When true a risk score and risk reasons will be passed in the context. Only applies to authentication time hooks. E.g. pre-authentication, user-migration. Default false
 
-  * `location_enabled` - (Required) When true an ip to location lookup is done and the location info is passed in the context. Only applies authentication time hooks. E.g. pre-authentication, user-migration. Default false
+  * `location_enabled` - (Required) When true an ip to location lookup is done and the location info is passed in the context. Only applies to authentication time hooks. E.g. pre-authentication, user-migration. Default false
 
 * `retries` - (Required) Number of retries if execution fails. Default 0, Max 4
 
@@ -78,7 +78,7 @@ The following arguments are supported:
 
 * `env_vars` - (Required) An array of predefined environment variables to be supplied to the function at runtime.
 
-* `created_at` - (Computed) Timestamp for smarthook's last update
+* `created_at` - (Computed) Timestamp for smarthook's creation
 
 * `updated_at` - (Computed) Timestamp for smarthook's last update
 
