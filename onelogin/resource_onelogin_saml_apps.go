@@ -155,7 +155,7 @@ func samlAppDelete(d *schema.ResourceData, m interface{}) error {
 
 	err := client.Services.AppsV2.Destroy(int32(aid))
 	if err != nil {
-		log.Printf("[ERROR] There was a problem creating the samlApp!")
+		log.Printf("[ERROR] There was a problem deleting the samlApp!")
 		log.Println(err)
 	} else {
 		log.Printf("[DELETED] Deleted samlApp with %d", aid)

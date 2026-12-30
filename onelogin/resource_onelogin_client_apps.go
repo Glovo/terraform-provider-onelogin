@@ -75,7 +75,7 @@ func clientAppsUpdate(ctx context.Context, d *schema.ResourceData, m interface{}
 	client := m.(*client.APIClient)
 	err := client.Services.ClientAppsV2.Update(&clientApp)
 	if err != nil {
-		tflog.Error(ctx, "[ERROR] There was a problem updating the Scope! %v", err)
+		tflog.Error(ctx, "[ERROR] There was a problem updating the Client App! %v", err)
 		return diag.FromErr(err)
 	}
 	tflog.Info(ctx, "[UPDATED] Updated Client App ID %d on Auth Server %d", *(clientApp.AppID), *(clientApp.APIAuthID))
@@ -116,7 +116,7 @@ func clientAppsRead(ctx context.Context, d *schema.ResourceData, m interface{}) 
 		d.SetId("")
 		return nil
 	}
-	tflog.Info(ctx, "[READ] Reading Client App with ID %d on Auth Server %D", *(clientApp.APIAuthID), *(clientApp.AppID))
+	tflog.Info(ctx, "[READ] Reading Client App with ID %d on Auth Server %d", *(clientApp.AppID), *(clientApp.APIAuthID))
 	var scopeIds []int32
 	for _, scope := range clientApp.Scopes {
 		scopeIds = append(scopeIds, *scope.ID)
@@ -144,7 +144,7 @@ func clientAppsDelete(ctx context.Context, d *schema.ResourceData, m interface{}
 
 	err := client.Services.ClientAppsV2.Destroy(int32(authServerID), int32(appID))
 	if err != nil {
-		tflog.Error(ctx, "[ERROR] There was a problem deleting the AuthServer! %v", err)
+		tflog.Error(ctx, "[ERROR] There was a problem deleting the Client App! %v", err)
 		return diag.FromErr(err)
 	} else {
 		tflog.Info(ctx, "[DELETED] Deleted Client App with %d on Auth Server %d", appID, authServerID)

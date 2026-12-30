@@ -10,7 +10,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 )
 
-// Schema returns a key/value map of the various fields that make up the Rules of a OneLogin App.
+// Schema returns a key/value map of the various fields that make up a OneLogin SmartHook.
 func Schema() map[string]*schema.Schema {
 	return map[string]*schema.Schema{
 		"type": {
@@ -88,7 +88,7 @@ func validTypes(val interface{}, key string) (warns []string, errs []error) {
 }
 
 // Inflate takes a key/value map of interfaces and uses the fields to construct
-// a AppProvisioning struct, a sub-field of a OneLogin App.
+// a SmartHook struct.
 func Inflate(s map[string]interface{}) smarthooks.SmartHook {
 	out := smarthooks.SmartHook{}
 	if id, notNil := s["id"].(string); notNil {

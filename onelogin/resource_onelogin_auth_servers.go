@@ -55,7 +55,7 @@ func authServersUpdate(d *schema.ResourceData, m interface{}) error {
 		log.Println("[ERROR] There was a problem updating the AuthServer!", err)
 		return err
 	}
-	log.Printf("[CREATED] Updated AuthServer with %d", *(AuthServer.ID))
+	log.Printf("[UPDATED] Updated AuthServer with %d", *(AuthServer.ID))
 
 	d.SetId(fmt.Sprintf("%d", *(AuthServer.ID)))
 	return authServersRead(d, m)

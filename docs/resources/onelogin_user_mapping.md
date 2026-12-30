@@ -52,7 +52,7 @@ The following arguments are supported:
 
   * `value` - (Required) A plain text string or valid value for the selected condition source. See [List Condition Values](https://developers.onelogin.com/api-docs/2/user-mappings/list-condition-values) for possible values.
 
-* `actions` - (Required) The number of minutes until the token expires
+* `actions` - (Required) An array of actions that will be applied to the users that are matched by the conditions.
   * `action` - (Required) The action to apply. See [List Actions](https://developers.onelogin.com/api-docs/2/user-mappings/list-conditions) for possible values.
 
   * `value` - (Required) An array of strings. Items in the array will be a plain text string or valid value for the selected action. See [List Action Values](https://developers.onelogin.com/api-docs/2/user-mappings/list-action-values) for possible values. In most cases only a single item will be accepted in the array.

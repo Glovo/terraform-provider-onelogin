@@ -65,7 +65,7 @@ func environmentVariablesUpdate(d *schema.ResourceData, m interface{}) error {
 		log.Println("[ERROR] There was a problem Updating the envVar")
 		return err
 	}
-	log.Printf("[UPDATED] Created envVar with id %s", *(fullEnvVar.ID))
+	log.Printf("[UPDATED] Updated envVar with id %s", *(fullEnvVar.ID))
 	d.SetId(fmt.Sprintf("%s", *(fullEnvVar.ID)))
 	return environmentVariablesRead(d, m)
 }

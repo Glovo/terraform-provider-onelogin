@@ -151,7 +151,7 @@ func oidcAppDelete(d *schema.ResourceData, m interface{}) error {
 
 	err := client.Services.AppsV2.Destroy(int32(aid))
 	if err != nil {
-		log.Printf("[ERROR] There was a problem creating the oidcApp!")
+		log.Printf("[ERROR] There was a problem deleting the oidcApp!")
 		log.Println(err)
 	} else {
 		log.Printf("[DELETED] Deleted oidcApp with %d", aid)

@@ -75,7 +75,7 @@ func rolesUpdate(d *schema.ResourceData, m interface{}) error {
 		log.Println("[ERROR] There was a problem Updating the role")
 		return err
 	}
-	log.Printf("[UPDATED] Created role with id %d", *(role.ID))
+	log.Printf("[UPDATED] Updated role with id %d", *(role.ID))
 	d.SetId(fmt.Sprintf("%d", *(role.ID)))
 	return rolesRead(d, m)
 }

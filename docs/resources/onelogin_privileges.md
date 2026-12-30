@@ -3,14 +3,14 @@ layout: "onelogin"
 page_title: "OneLogin: onelogin_privileges"
 sidebar_current: "docs-onelogin-resource-privileges"
 description: |-
-  Manage App Rule resources.
+  Manage Privilege resources.
 ---
 
 # onelogin_privileges
 
 Manage Privilege resources.
 
-This resource allows you to create and configure Privilege.
+This resource allows you to create and configure Privileges.
 
 ## Example Usage - Strict Ordering
 
@@ -46,11 +46,11 @@ The following arguments are supported:
 
 * `user_ids` - (Optional) A list of user IDs for whom the privilege applies.
 
-* `role_ids` - (Optional) A list of role IDs for whom the role applies.
+* `role_ids` - (Optional) A list of role IDs for whom the privilege applies.
 
 * `privilege` - (Required) A list of statements that describe what the privilege grants access to.
   
-  * `statement` - (Required) At least one `statement` is required. Statements describe the effect granted to a resource type. In this case it allow's the privilege holder to lisst apps and users.
+  * `statement` - (Required) At least one `statement` is required. Statements describe the effect granted to a resource type. In this case it allows the privilege holder to list apps and users.
   
     *  `effect` - (Required) The effect the privilege grants for the resource. Must be "Allow".
     
@@ -67,5 +67,5 @@ No further attributes are exported.
 A privilege can be imported using the OneLogin Privilege ID.
 
 ```
-$ terraform import onelogin_privilegess.super_admin <privilege id>
+$ terraform import onelogin_privileges.super_admin <privilege id>
 ```

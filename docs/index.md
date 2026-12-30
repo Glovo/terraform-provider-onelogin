@@ -30,7 +30,7 @@ terraform {
 provider "onelogin" {}
 
 # Add an App to your account
-resource "onelogin_saml_app" "my_saml_app" {
+resource "onelogin_saml_apps" "my_saml_app" {
   # ...
 }
 ```

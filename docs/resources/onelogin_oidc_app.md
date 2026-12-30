@@ -92,7 +92,7 @@ The following arguments are supported:
 
   * `include_in_saml_assertion` - (Optional) When true, this parameter will be included in a SAML assertion payload.
 
-  * `label` - (Optional) The can only be set when creating a new parameter. It can not be updated.
+  * `label` - (Optional) This can only be set when creating a new parameter. It can not be updated.
 
   * `values` - (Optional) Parameter values.
 
@@ -106,9 +106,9 @@ The following arguments are supported:
 
   * `login_url` - (Optional) The login_url for the OIDC flow. Will be computed by API if not given.
 
-  * `oidc_application_type` - (Optional) Must be one of one of `0` (Web) or `1` (Native/Mobile). Defaults to 0.
+  * `oidc_application_type` - (Optional) Must be one of `0` (Web) or `1` (Native/Mobile). Defaults to 0.
 
-  * `token_endpoint_auth_method` - (Optional) Must be one of one of `0` (Basic) `1` (POST) `2` (Nonce/PKCE).
+  * `token_endpoint_auth_method` - (Optional) Must be one of `0` (Basic) `1` (POST) `2` (Nonce/PKCE).
 
 ## Attributes Reference
 * `id` - App's unique ID in OneLogin.
@@ -137,7 +137,7 @@ The following arguments are supported:
 
 * `visible` - Indicates if the app is visible in the OneLogin portal.
 
-* `parameters` - The parameters section contains parameterized attributes that have defined at the connector level as well as custom attributes that have been defined specifically for this app. Regardless of how they are defined, all parameters have the following attributes.
+* `parameters` - The parameters section contains parameterized attributes that have been defined at the connector level as well as custom attributes that have been defined specifically for this app. Regardless of how they are defined, all parameters have the following attributes.
     * `attributes_transformations` - Describes how the app's attributes should be transformed.
 
     * `default_values` - Default parameter values.
