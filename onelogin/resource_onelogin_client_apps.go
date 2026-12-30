@@ -116,7 +116,7 @@ func clientAppsRead(ctx context.Context, d *schema.ResourceData, m interface{}) 
 		d.SetId("")
 		return nil
 	}
-	tflog.Info(ctx, "[READ] Reading Client App with ID %d on Auth Server %d", *(clientApp.APIAuthID), *(clientApp.AppID))
+	tflog.Info(ctx, "[READ] Reading Client App with ID %d on Auth Server %d", *(clientApp.AppID), *(clientApp.APIAuthID))
 	var scopeIds []int32
 	for _, scope := range clientApp.Scopes {
 		scopeIds = append(scopeIds, *scope.ID)
